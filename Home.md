@@ -14,8 +14,13 @@ The goal of this project is to utilize a combination of electronics and sensors 
 
 ## The Circuit
 
+![Circuit Diagram](images/Circuit.png)
 
-5V power is needed for both sensors and the breakout board. In our initial development, this was accomplished using a micro USB cable. While integrating into the drone we used the drone voltage output to power the Arduino using a barrel jack. This jack has a regulator that takes the ~12V of input voltage and brings it down to the preferred 5V.
+5V power is needed for both sensors and the breakout board. In our initial development, this was accomplished using a micro USB cable. While integrating into the drone we used the drone voltage output to power the Arduino using a barrel jack. This jack has a regulator that takes the ~12V of input voltage and brings it down to the preferred 5V. 
+
+The BMP280 and HTU21D-F communicate using the I2C interface. They need 4 connections to function properly; 5V, ground, clock, and data. 5V and ground are pulled directly from the corresponding pins on the Arduino. The clock connection is noted on the sensor by either "SCK" or "SCL" these terminals should be connected to the A5 pin on an Arduino Uno. The final connection for the sensors will be data. This is denoted with either "SDA" or "SDI" and should be attached to the A4 pin. 
+
+The microSD board requires 6 connections. 5V and ground should be wired into their matching pin. 
 
 ## The Code
 ```c
