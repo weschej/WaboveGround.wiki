@@ -26,7 +26,7 @@ The microSD board requires 6 connections and will use hardware SPI. 5V and groun
 ## The Case
 An enclosure can be 3D printed to house the Arduino and microSD breakout boards and the top can also be used to fasten the sensors. The case is improved by using some additional hardware, namely nut inserts to screw the top down and hold the Arduino in the bottom. 
 
-![Case](images/Enclosure_Bottom.png)
+<img src="https://user-images.githubusercontent.com/83726389/117231182-b2e26280-adec-11eb-97f8-6e011e12a981.png" width="480">
 
 ## The Code
 ```c
