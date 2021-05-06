@@ -115,6 +115,7 @@ void loop() {
 ```
 
 # Testing Description
+Preliminary testing consisted of testing the sensors’ ability to gather and store data as executed by the code. After testing the ability of the sensor’s to gather data manually, the sensor array was attached to the drone to test the system as a whole. The drone flew to a designated location, gathered environmental data, and flew back. The data was then imported into Excel for analysis.
 ## Test Equipment
 * Laptop or PC
 * Excel or similar spreadsheet software
@@ -128,3 +129,7 @@ void loop() {
 1. Open spreadsheet software and in the software open "DATALOG.txt"
 1. If prompted, select "comma" as the delimiter
 1. Verify results 
+
+# Design Decision Discussion
+The two sensors used for this project were chosen based on their uses and how they support our project goals. The BMP 280 sensor was picked as it measures pressure and temperature, which allows for monitoring of weather patterns. Additionally, the HTU21D-F measures humidity, which is also beneficial when gathering environmental data. All three sensors are also important as they could detect changes in temperature, pressure, and humidity and warn of inclement weather. The drone itself is capable of measuring altitude, which can help determine the drone’s positioning and location. 
+Due to barometric pressure changing as altitude changes, the BMP280 can estimate the altitude of itself. The problem with using this method is that it relies on updating the code to include the barometric pressure of the testing location in hPa at sea level. The manufacturer estimates that if the pressure is not updated per location, the reading will only be accurate to within 10 meters. The drone's GPS based altitude provided more accurate results when compared to the BMP280.
