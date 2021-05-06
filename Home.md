@@ -156,3 +156,6 @@ These components will work in any normal operating conditions and should be reli
 This system functioned without failure throughout all of the trials our team put it through. It reliably logged temperature, pressure, and relative humidity to the storage device countless times. 
 
 # Testing Results
+A small sample of data is included below where the sensors were pressed with a finger to vary the readings. The current sampling interval is 1 second, so each data entry corresponds to 1 second. The data clearly shows the time that the finger was introduced. All 3 of the measured quantities changed. This proves the basic functionality of the system.
+
+![Screenshot (170)](https://user-images.githubusercontent.com/83726389/117236191-3a809f00-adf6-11eb-94dc-bf0d39868fc2.png)
