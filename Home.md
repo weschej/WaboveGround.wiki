@@ -1,6 +1,5 @@
 # Welcome to the WaboveGround wiki!
-
-WaboveGround in its simplest form is a compact sensor array for collecting meteorological data and storing that data to a microSD card.
+WaboveGround in its simplest form, is a compact sensor array used for collecting meteorological data and storing that data to a file on a microSD card.
 
 # Summary
 The goal of this project is to utilize a combination of electronics and sensors to solve a problem. Our team developed a sensor pack capable of measuring and recording temperature, pressure, and humidity data that could be coupled with an autonomous vehicle for the purpose of agricultural or environmental research. The project had three main goals: create code able to import and store data, develop a housing system to mount the sensors to a drone, and construct a system capable of accurately gathering environmental data. After testing each component separately as well as a whole, we were able to successfully gather data as outlined in our project goals.
@@ -13,14 +12,22 @@ The goal of this project is to utilize a combination of electronics and sensors 
 * Adafruit Micro SD Card Breakout Board
 
 ## The Circuit
-
 ![Circuit Diagram](images/Circuit.png)
+
+While this diagram shows the use of a breadboard, this is just for simplicity. All connections should be soldered and heat shrink should be used.
 
 5V power is needed for both sensors and the breakout board. In our initial development, this was accomplished using a micro USB cable. While integrating into the drone we used the drone voltage output to power the Arduino using a barrel jack. This jack has a regulator that takes the ~12V of input voltage and brings it down to the preferred 5V. 
 
+A simple toggle slide switch was used to initialize and halt the data logging process. Digital pin 7 was used but any unused digital pin could be used instead with some minor code modification. The center pin of the switch is connected to ground while one of the outer terminals is connected to the digital pin.
+
 The BMP280 and HTU21D-F communicate using the I2C interface. They need 4 connections to function properly; 5V, ground, clock, and data. 5V and ground are pulled directly from the corresponding pins on the Arduino. The clock connection is noted on the sensor by either "SCK" or "SCL" these terminals should be connected to the A5 pin on an Arduino Uno. The final connection for the sensors will be data. This is denoted with either "SDA" or "SDI" and should be attached to the A4 pin. 
 
-The microSD board requires 6 connections. 5V and ground should be wired into their matching pin. 
+The microSD board requires 6 connections and will use hardware SPI. 5V and ground should be wired into their matching terminals. Digital pins 10-13 are the hardware SPI pins. Pin 10 is the chip select (CS) pin, 11 is the data in (DI) pin, 12 is the data out (DO) pin, and 13 is the clock (CLK) pin.
+
+## The Case
+An enclosure can be 3D printed to house the Arduino and microSD breakout boards and the top can also be used to fasten the sensors. The case is improved by using some additional hardware, namely nut inserts to screw the top down and hold the Arduino in the bottom. 
+
+![Case](images/Enclosure_Bottom.png)
 
 ## The Code
 ```c
@@ -106,3 +113,18 @@ void loop() {
   
 }
 ```
+
+# Testing Description
+## Test Equipment
+* Laptop or PC
+* Excel or similar spreadsheet software
+## Procedure
+1. Ensure the microSD card is inserted into the breakout board
+1. Slide switch should be in the "off" position unless ready to record data
+1. Upload the code onto the Arduino
+1. When ready to begin the logging process, slide the switch to the "on" position
+1. After recording for desired time, slide switch to "off" 
+1. Remove the microSD card from the breakout board and connect to PC or laptop
+1. Open spreadsheet software and in the software open "DATALOG.txt"
+1. If prompted, select "comma" as the delimiter
+1. Verify results 
