@@ -1,6 +1,8 @@
 # Welcome to the WaboveGround wiki!
 WaboveGround in its simplest form, is a compact sensor array used for collecting meteorological data and storing that data to a file on a microSD card.
 
+<img src="https://user-images.githubusercontent.com/83726389/117233123-80d2ff80-adf0-11eb-8978-40fb2ffe193a.jpg" width="480">
+
 # Summary
 The goal of this project is to utilize a combination of electronics and sensors to solve a problem. Our team developed a sensor pack capable of measuring and recording temperature, pressure, and humidity data that could be coupled with an autonomous vehicle for the purpose of agricultural or environmental research. The project had three main goals: create code able to import and store data, develop a housing system to mount the sensors to a drone, and construct a system capable of accurately gathering environmental data. After testing each component separately as well as a whole, we were able to successfully gather data as outlined in our project goals.
 
@@ -131,4 +133,24 @@ Preliminary testing consisted of testing the sensors’ ability to gather and st
 
 # Design Decision Discussion
 The two sensors used for this project were chosen based on their uses and how they support our project goals. The BMP 280 sensor was picked as it measures pressure and temperature, which allows for monitoring of weather patterns. Additionally, the HTU21D-F measures humidity, which is also beneficial when gathering environmental data. All three sensors are also important as they could detect changes in temperature, pressure, and humidity and warn of inclement weather. The drone itself is capable of measuring altitude, which can help determine the drone’s positioning and location. 
+
 Due to barometric pressure changing as altitude changes, the BMP280 can estimate the altitude of itself. The problem with using this method is that it relies on updating the code to include the barometric pressure of the testing location in hPa at sea level. The manufacturer estimates that if the pressure is not updated per location, the reading will only be accurate to within 10 meters. The drone's GPS based altitude provided more accurate results when compared to the BMP280.
+
+# Test Results Discussion
+This section will analyze the findings from this endeavor along with the limits of the sensors and where the system would work best.
+
+## Sensor Limitations
+### BMP280
+> Pressure Range: 300 to 1100hPa
+
+> Temperature Range: -40 to +85°C
+
+### HTU21D-F
+> Humidity Range: 0 to 100%RH
+
+### microSD Card Breakout Board
+> Durability: 10,000 insertion/removal cycles
+
+These components will work in any normal operating conditions and should be reliable. One of the main concerns when dealing with any electronics is dust prevention. This system does not currently have a method of controlling dust buildup, so a clean environment would increase the longevity of this product. 
+
+This system functioned without failure throughout all of the trials our team put it through. It reliably logged temperature, pressure, and relative humidity to the storage device countless times. 
