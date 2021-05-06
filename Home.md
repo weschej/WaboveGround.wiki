@@ -12,8 +12,7 @@ The goal of this project is to utilize a combination of electronics and sensors 
 * Adafruit Micro SD Card Breakout Board
 
 ## The Circuit
-![Circuit Diagram](images/Circuit.png)
-
+![Circuit](https://user-images.githubusercontent.com/83726389/117231144-9e05cf00-adec-11eb-99ce-af9eed779261.png)
 While this diagram shows the use of a breadboard, this is just for simplicity. All connections should be soldered and heat shrink should be used.
 
 5V power is needed for both sensors and the breakout board. In our initial development, this was accomplished using a micro USB cable. While integrating into the drone we used the drone voltage output to power the Arduino using a barrel jack. This jack has a regulator that takes the ~12V of input voltage and brings it down to the preferred 5V. 
